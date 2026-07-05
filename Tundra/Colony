@@ -1,0 +1,212 @@
+namespace NagyBead;
+
+
+public abstract class Colony
+{
+    
+    protected String nickName;
+    protected int population;
+    public int Population  { get{return population;}}
+    protected int howManyTurnsToReproduce;
+
+    protected Colony(String n, int p, int h)
+    {
+        nickName = n;
+        population = p;
+        howManyTurnsToReproduce = h;
+    }
+    public override string ToString()
+    {
+        string fajNev = this.GetType().Name.Replace("Colony", "");
+        return $"[{fajNev}] {nickName,-10} | Populáció: {population,4}";
+    }
+
+    public void newTurn(Tundra tundra)
+    {
+        if((tundra.Turn % howManyTurnsToReproduce) == 0)
+        {
+            this.reproduce();
+        }
+        this.action(tundra);
+    }
+
+    public abstract void  reproduce();
+    public abstract void action(Tundra tundra);
+
+}
+
+public abstract class PredatorColony : Colony
+{
+    private static Random rand = new Random();
+    protected int howManyParents;
+    protected int howManyChildren;
+
+    public PredatorColony(String n, int p, int h, int howManyParents, int howManyChildren) : base(n,p,h)
+    {
+        this.howManyParents = howManyParents;
+        this.howManyChildren = howManyChildren;
+    }
+    
+   
+
+    public override string ToString()
+    {
+        return base.ToString() + $" | Szaporodás: {howManyTurnsToReproduce} körönként (Szülő/Utód: {howManyParents}/{howManyChildren})";
+    }
+
+    public abstract void hunt(LemmingColony prey);
+    public abstract void hunt(RabbitColony prey);
+    public abstract void hunt(DeerColony prey);
+    public void huntLogic(PreyColony prey, double count, double percent)
+    {
+        double kills = (double)( (Math.Floor(prey.Population * percent)));
+        prey.killed((int)Math.Floor(kills));
+
+        if (kills == 0)
+        {
+            this.population = 0;
+        }
+        else if((kills / count) < population)
+        {
+            population = (int)(kills / count);
+        }
+        
+    }
+
+    public override void reproduce()
+    {
+        population+=(population / howManyParents) * howManyChildren;
+    }
+
+    public override void  action(Tundra tundra)
+    {
+        
+        List<PreyColony> preyList = tundra.PreyList;
+        int list_size = preyList.Count;
+        if(list_size > 0)
+        {
+            int rand_index = rand.Next(0,list_size);
+            PreyColony chosen_prey = preyList[rand_index];
+            chosen_prey.getsAttacked(this);
+        }
+    }
+}
+
+public class OwlColony : PredatorColony
+{
+    public OwlColony(String n, int p, int h, int howManyParents, int howManyChildren) : base(n,p,h,howManyParents,howManyChildren){}
+    public override void hunt(LemmingColony prey)
+    {
+        huntLogic(prey,2,0.3);
+        
+    }
+    public override void hunt(RabbitColony prey)
+    {
+        huntLogic(prey,2,0.2);
+    }
+    public override void hunt(DeerColony prey)
+    {
+        huntLogic(prey,0,0);
+    }
+}
+
+public class FoxColony : PredatorColony
+{
+    public FoxColony(String n, int p, int h, int howManyParents, int howManyChildren) : base(n,p,h,howManyParents,howManyChildren){}
+    public override void hunt(LemmingColony prey)
+    {
+        huntLogic(prey,4,0.05);
+        
+    }
+    public override void hunt(RabbitColony prey)
+    {
+        huntLogic(prey,2,0.35);
+    }
+    public override void hunt(DeerColony prey)
+    {
+        huntLogic(prey,0,0);
+    }
+}
+
+public class IceBearColony : PredatorColony
+{
+    public IceBearColony(String n, int p, int h, int howManyParents, int howManyChildren) : base(n,p,h,howManyParents,howManyChildren){}
+    public override void hunt(LemmingColony prey)
+    {
+        huntLogic(prey,20,0.02);
+        
+    }
+    public override void hunt(RabbitColony prey)
+    {
+        huntLogic(prey,10,0.01);
+    }
+    public override void hunt(DeerColony prey)
+    {
+        huntLogic(prey,0.5,0.25);
+    }
+}
+
+public abstract class PreyColony : Colony
+{
+    protected int maxPopulation;
+    protected int popAfterMigration;
+    protected double growthRate;
+
+    protected PreyColony(String n, int p, int h,int maxP, int pM, double g) : base(n,p,h)
+    {
+        maxPopulation = maxP;
+        popAfterMigration = pM;
+        growthRate = g;
+    }
+    public override string ToString()
+    {
+        return base.ToString() + $" | Szaporodás: {growthRate}x | Max: {maxPopulation} (Vándorlás után: {popAfterMigration})";
+    }
+    public abstract void getsAttacked(PredatorColony hunter);
+    public override void action(Tundra tundra)
+    {
+        if (this.population >= maxPopulation)
+        {
+            population = popAfterMigration;
+        }
+    }
+
+    public override void reproduce()
+    {
+        population = (int)Math.Floor((population * growthRate));
+    }
+
+    public void killed(int count)
+    {
+        population -= count;
+    }
+    
+}
+
+public class LemmingColony : PreyColony
+{
+    public LemmingColony(String n, int p, int h,int maxP, int pM, double g) : base(n,p,h,maxP,pM,g){}
+    public override void getsAttacked(PredatorColony hunter)
+    {
+        hunter.hunt(this);
+    }
+}
+
+public class DeerColony : PreyColony
+{
+    public DeerColony(String n, int p, int h,int maxP, int pM, double g) : base(n,p,h,maxP,pM,g){}
+    public override void getsAttacked(PredatorColony hunter)
+    {
+        hunter.hunt(this);
+    }
+}
+
+
+public class RabbitColony : PreyColony
+{
+    public RabbitColony(String n, int p, int h,int maxP, int pM, double g) : base(n,p,h,maxP,pM,g){}
+    public override void getsAttacked(PredatorColony hunter)
+    {
+        hunter.hunt(this);
+    }
+}

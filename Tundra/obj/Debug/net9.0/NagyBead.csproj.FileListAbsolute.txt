@@ -1,0 +1,14 @@
+D:\ELTE\OEP\Nagybeadandó\kód\NagyBead\bin\Debug\net9.0\NagyBead.exe
+D:\ELTE\OEP\Nagybeadandó\kód\NagyBead\bin\Debug\net9.0\NagyBead.deps.json
+D:\ELTE\OEP\Nagybeadandó\kód\NagyBead\bin\Debug\net9.0\NagyBead.runtimeconfig.json
+D:\ELTE\OEP\Nagybeadandó\kód\NagyBead\bin\Debug\net9.0\NagyBead.dll
+D:\ELTE\OEP\Nagybeadandó\kód\NagyBead\bin\Debug\net9.0\NagyBead.pdb
+D:\ELTE\OEP\Nagybeadandó\kód\NagyBead\obj\Debug\net9.0\NagyBead.GeneratedMSBuildEditorConfig.editorconfig
+D:\ELTE\OEP\Nagybeadandó\kód\NagyBead\obj\Debug\net9.0\NagyBead.AssemblyInfoInputs.cache
+D:\ELTE\OEP\Nagybeadandó\kód\NagyBead\obj\Debug\net9.0\NagyBead.AssemblyInfo.cs
+D:\ELTE\OEP\Nagybeadandó\kód\NagyBead\obj\Debug\net9.0\NagyBead.csproj.CoreCompileInputs.cache
+D:\ELTE\OEP\Nagybeadandó\kód\NagyBead\obj\Debug\net9.0\NagyBead.dll
+D:\ELTE\OEP\Nagybeadandó\kód\NagyBead\obj\Debug\net9.0\refint\NagyBead.dll
+D:\ELTE\OEP\Nagybeadandó\kód\NagyBead\obj\Debug\net9.0\NagyBead.pdb
+D:\ELTE\OEP\Nagybeadandó\kód\NagyBead\obj\Debug\net9.0\NagyBead.genruntimeconfig.cache
+D:\ELTE\OEP\Nagybeadandó\kód\NagyBead\obj\Debug\net9.0\ref\NagyBead.dll
